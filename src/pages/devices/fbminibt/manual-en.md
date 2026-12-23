@@ -26,7 +26,7 @@ By default, an attempt to pair a variometer with a second device will fail. Ther
 
 Use a device with a Bluetooth module — a smartphone, laptop, or PC. Click Connect and select FBminiBT from the list. Keep the devices as close to each other as possible. Change any setting and click Apply.
 
-`Silent on the ground` - when activated, the device memorizes the current pressure. The vario sound is triggered based on the `Buzzer Volume` when the pressure changes by an amount roughly equivalent to a 1.5-meter change in altitude.
+`Silent on the ground` - while you stand on the ground, the vario stays silent. The sound starts after a 2-metre change in altitude and stops again after a minute of stillness; the device plays a short signal at each change. The square button switches the mode on and off. Since firmware 0.22.
 
 `LED blink by vario` - the LED starts blinking more frequently as the vertical speed increases, but not less than the `Climb Tone On Threshold`.
 

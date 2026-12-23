@@ -9,6 +9,16 @@
 - _Multi-connection:_ Allow 2 and more BLE connections.
 - _System update:_ The operating system update. Oh yes, a RTOS operates inside this small device.
 
+**Version:** 0.22.0 | **Date:** 24.12.2026 | [**Download**](/firmware/fbminibt/app_update.0.22.0.bin)
+
+- _Reliable connection:_ a short radio gap no longer drops the Bluetooth link. Previously the connection could break right after it was made.
+- _Easier to find:_ the device advertises quickly after power-on, after a disconnect and after a press of any button, and always at full strength. If the app does not see it, just press a button.
+- _Quiet on the ground, reworked:_ the reference pressure is re-taken every 10 seconds while you stand, so barometer drift no longer looks like a take-off. A take-off is a climb or descent of 2 metres from that reference; a landing is a minute of stillness within half a metre. The device plays a short signal when it goes quiet and when it wakes up. The square button switches the mode on and off, and the choice is remembered.
+- _True m/s at any altitude:_ the vario now reads correctly at any altitude — before, it over-read by 8 % at sea level and under-read by 20 % at 3000 m. Small values are no longer lost to rounding.
+- _Power saving:_ the pressure sensor sleeps while the volume is 0 and no phone is connected, and the chip now runs from its more efficient DC/DC converter.
+- _Auto power-off counts from the last activity:_ the timer restarts on a button press, a disconnect or a landing, and does not run in flight or while a phone is connected.
+- _Settings are safer:_ the volume set with the buttons is saved within seconds instead of only at power-off, and out-of-range values sent over Bluetooth are corrected.
+
 **Version:** 0.21 | **Date:** 13.08.2024 | [**Download**](https://flybeeper.com/minibt/app_update.0.21.bin)
 
 - _Power off bug fw version 0.20:_ fixed

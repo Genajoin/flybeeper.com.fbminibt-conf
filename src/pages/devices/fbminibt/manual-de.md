@@ -26,7 +26,7 @@ Standardmäßig schlägt ein Versuch, das Variometer mit einem zweiten Gerät zu
 
 Sie benötigen ein Gerät mit Bluetooth-Modul, z. B. Smartphone, Laptop oder PC. Klicken Sie auf Verbinden und wählen Sie FBminiBT aus der Liste. Halten Sie die Geräte möglichst nah beieinander. Ändern Sie eine beliebige Einstellung und klicken Sie auf Anwenden.
 
-`Silent on the ground` — bei Aktivierung merkt sich das Gerät den aktuellen Druck. Der Vario-Ton wird gemäß `Buzzer Volume` ausgelöst, wenn sich der Druck um einen Wert ändert, der etwa 1,5 m Höhenänderung entspricht.
+`Silent on the ground` — solange Sie am Boden stehen, bleibt das Vario stumm. Der Ton setzt nach 2 m Höhenänderung ein und verstummt wieder nach einer Minute Stillstand; jeden Wechsel meldet das Gerät mit einem kurzen Signal. Die Taste mit dem Quadrat schaltet den Modus ein und aus. Ab Firmware 0.22.
 
 `LED blink by vario` — die LED blinkt umso häufiger, je höher die Steigrate ist, jedoch nicht weniger als `Climb Tone On Threshold`.
 
