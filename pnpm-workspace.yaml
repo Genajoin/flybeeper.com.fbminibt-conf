@@ -10,3 +10,5 @@ overrides:
 allowBuilds:
   esbuild: false
   simple-git-hooks: false
+  # Pulled in by wrangler in the deploy job; uploading to Pages does not run it.
+  workerd: false
