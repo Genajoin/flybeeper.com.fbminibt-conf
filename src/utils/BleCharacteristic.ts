@@ -6,6 +6,13 @@ import { gattOp } from '~/utils/gattQueue'
 import { DeviceRejectedWriteError, outOfRangeDetail } from '~/utils/write-errors'
 
 /**
+ * Device-key signature (FBFANET/src/devkey/devkey.h, fw 0.32+). It sits in the
+ * settings service but is not a setting: write a nonce, get a signature. Until
+ * then a read legitimately returns 0 bytes.
+ */
+export const DEVKEY_SIGN_UUID = '904baf04-5814-11ee-8c99-0242ac120302'
+
+/**
  * Canonicalise a BLE UUID to the spec form: lowercase, 128-bit.
  *
  * Conformant browsers (desktop Chrome) already hand us lowercase 128-bit

@@ -5,7 +5,7 @@ import { CPF_RESTART_REQUIRED_UUIDS } from '~/composables/useSettingsGroups'
 import { SMP_CHARACTERISTIC_UUID, SMP_SERVICE_UUID } from '~/lib/smp'
 import { useSavedDevicesStore } from '~/stores/saved-devices'
 import { useSettingsStore } from '~/stores/settings'
-import { BleCharacteristicImpl, normalizeUuid } from '~/utils/BleCharacteristic'
+import { BleCharacteristicImpl, DEVKEY_SIGN_UUID, normalizeUuid } from '~/utils/BleCharacteristic'
 
 // Upper bound on a single gatt.connect(). The chooser-less reconnect /
 // auto-connect paths can target a device that is powered off or out of range —
@@ -398,7 +398,8 @@ export const useBluetoothStore = defineStore('bluetoothStore', {
         // panels render without lazy per-visit reads. Await the batch before
         // flipping isConnected so PairingWizard / cockpit watchers don't race
         // an empty bleCharacteristics list before CPF descriptors land.
-        const fssChars = this.bleCharacteristics.filter(c => c.characteristic.service.uuid === FSS_UUID)
+        const fssChars = this.bleCharacteristics.filter(c =>
+          c.characteristic.service.uuid === FSS_UUID && normalizeUuid(c.characteristic.uuid) !== DEVKEY_SIGN_UUID)
         this.fetchTotal = fssChars.length
         // Every GATT call inside initialize() goes through the shared
         // gattQueue, so these run one at a time even though they are started

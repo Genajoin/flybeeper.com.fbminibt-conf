@@ -2,7 +2,7 @@
 // Usage: node test/e2e/bluetooth.mjs [dist]
 import assert from 'node:assert/strict'
 import process from 'node:process'
-import { launch, serve, SIM, virtualDevice, watchdog, watchErrors } from './harness.mjs'
+import { DEVKEY_SIGN, launch, serve, SIM, virtualDevice, watchdog, watchErrors } from './harness.mjs'
 
 const SILENT = 'daadb8a9-a566-450e-97d0-990a0c8487dd'
 const VOLUME = '67f82d94-2b2a-4123-81c9-058e460c3d01'
@@ -41,6 +41,7 @@ const scenarios = {
     assert.equal(bt.dis.firmwareRevisionString.value, '0.22.0')
     assert.deepEqual(bt.incompleteChars, [])
     assert.equal(bt.fetchProgress, bt.fetchTotal)
+    assert.ok(!s.dev.reads.includes(DEVKEY_SIGN), 'signature was read as a setting')
     return s
   },
   'live data is subscribed in the cockpit and released after leaving': async function () {

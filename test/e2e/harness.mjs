@@ -79,6 +79,7 @@ export function watchErrors(page) {
 
 const full = short => `0000${short}-0000-1000-8000-00805f9b34fb`
 const FSS = '904baf04-5814-11ee-8c99-0242ac120000'
+export const DEVKEY_SIGN = '904baf04-5814-11ee-8c99-0242ac120302'
 export const SIM = '904baf04-5814-11ee-8c99-0242ac120002'
 const FANET_OR_TAS = /^(?:8d8e8809|f19422e2|108b855f|17a95752|8ef0c42e|9d9a9cd9|904baf04)/
 const UNITS = { 'm/s': 0x2712, 'sec': 0x2703, 'Hz': 0x2722, 'Pa': 0x2724 }
@@ -193,6 +194,9 @@ export async function virtualDevice(page, { name = 'FBminiBT.E2E1', firmware = '
       .filter(([uuid]) => !FANET_OR_TAS.test(uuid))
       .map(([uuid, cpf]) => ({ uuid, cpf, value: encode(DEMO_SETTINGS[uuid], cpf), props: { read: true, write: true } })),
     { uuid: SIM, cpf: VIRTUAL_CPF_FORMAT[SIM], value: Buffer.alloc(2), props: { read: true, write: true } },
+    // Device key (fw 0.32+): the signature is empty until a nonce is written.
+    { uuid: '904baf04-5814-11ee-8c99-0242ac120301', value: Buffer.alloc(78, 3), props: { read: true } },
+    { uuid: DEVKEY_SIGN, value: Buffer.alloc(0), props: { read: true, write: true, notify: true } },
   ])
 
   dev.encode = (uuid, v) => encode(v, VIRTUAL_CPF_FORMAT[uuid])
