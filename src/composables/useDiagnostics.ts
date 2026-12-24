@@ -10,7 +10,7 @@ import { bootloaderInfo, hex, imageStateRead, osInfo, SmpTransport } from '~/lib
 import { ensureLocaleMessages, i18n } from '~/modules/i18n'
 import { useSettingsStore } from '~/stores/settings'
 import { useSharedPresetStore } from '~/stores/shared-preset'
-import { normalizeUuid } from '~/utils/BleCharacteristic'
+import { DEVKEY_SIGN_UUID, normalizeUuid } from '~/utils/BleCharacteristic'
 import { CURVE_COLUMNS } from '~/utils/curve-units'
 import { DIAGNOSTICS_SCHEMA } from '~/utils/diagnostics'
 import { gattOp } from '~/utils/gattQueue'
@@ -234,6 +234,7 @@ function charsOf(bt: ReturnType<typeof useBluetoothStore>): BleCharacteristic[] 
 const CHANNEL_UUIDS = new Set([
   'da2e7828-fbce-4e01-ae9e-261174997c48', // SMP
   'fec81438-cb89-4c37-93d0-badfced4376e', // FANET channel
+  DEVKEY_SIGN_UUID, // answers a nonce, empty until one is written
 ])
 
 function isChannel(ch: BleCharacteristic): boolean {
