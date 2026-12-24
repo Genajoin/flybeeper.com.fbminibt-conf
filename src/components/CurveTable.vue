@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { iVarioCurves } from '~/components/CurveEditor.vue'
 import type { CurveColumn } from '~/utils/curve-units'
+import { cellRange, CURVE_COLUMNS, displayToRaw, parseDisplay, rawToDisplay } from '~/utils/curve-units'
 import { CURVE_LIMITS, VARIO_DOTS_UUID } from '~/utils/setting-limits'
-import { CURVE_COLUMNS, cellRange, displayToRaw, parseDisplay, rawToDisplay } from '~/utils/curve-units'
 
 /**
  * Numeric twin of CurveEditor. Same contract: mutates the curve arrays

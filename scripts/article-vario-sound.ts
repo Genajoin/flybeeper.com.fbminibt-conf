@@ -1,3 +1,5 @@
+import type { ThresholdParams, ToneSide } from '../src/utils/threshold-model'
+import type { TriggerValues } from '../src/utils/trigger-presets'
 /**
  * Data for the alpisto.eu article on how the vario decides when to beep:
  * scenario timelines (vario, averages, threshold in effect, tone on/off and
@@ -12,22 +14,20 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import process from 'node:process'
-import type { ThresholdParams, ToneSide } from '../src/utils/threshold-model'
+import { encodePreset } from '../src/utils/preset-share'
 import {
-  FIRMWARE_TICK_MS,
   averageStep,
   decide,
   effectiveThresholds,
   emaStep,
   emaValue,
+  FIRMWARE_TICK_MS,
   isWeakening,
   soundParams,
   toneSide,
   zonesFor,
 } from '../src/utils/threshold-model'
-import type { TriggerValues } from '../src/utils/trigger-presets'
-import { TRIGGER_PRESETS, TRIGGER_PRESET_KEYS, TRIGGER_UUIDS } from '../src/utils/trigger-presets'
-import { encodePreset } from '../src/utils/preset-share'
+import { TRIGGER_PRESET_KEYS, TRIGGER_PRESETS, TRIGGER_UUIDS } from '../src/utils/trigger-presets'
 
 // Factory tone curves (firmware BUZZER_*_ARRAY_DEFAULT, the DEFAULT preset).
 const CURVES = {

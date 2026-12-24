@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import type { BleCharacteristic } from '~/utils/BleCharacteristic'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { formatSpanSec, sparkGeometry, traceStats, trimTrace } from '~/utils/traceStats'
 
 /**

@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest'
 import type { SoundProfile } from '~/utils/sound-profiles'
-import { CURVE_PROFILE_UUIDS, matchProfile, pickScope, profileToJson, profilesFromJson, profilesToJson, uniqueName } from '~/utils/sound-profiles'
+import { describe, expect, it } from 'vitest'
+import { CURVE_PROFILE_UUIDS, matchProfile, pickScope, profilesFromJson, profilesToJson, profileToJson, uniqueName } from '~/utils/sound-profiles'
 import { CLIMB_ON_UUID, HYST_UUID, SINK_ON_UUID } from '~/utils/trigger-presets'
 
 const VOLUME = '67f82d94-2b2a-4123-81c9-058e460c3d01'

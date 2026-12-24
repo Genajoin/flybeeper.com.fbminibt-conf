@@ -31,7 +31,9 @@ describe('preset-share codec', () => {
 
   it('rejects payloads with object-valued settings entries', () => {
     const bad = btoa(JSON.stringify({ name: 'x', settings: { foo: { nested: 1 } } }))
-      .replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_')
+      .replace(/=+$/, '')
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
     expect(decodePreset(bad)).toBeNull()
   })
 

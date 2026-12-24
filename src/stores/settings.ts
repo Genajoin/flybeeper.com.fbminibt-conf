@@ -1,5 +1,5 @@
-import { defineStore } from 'pinia'
 import { get as idbGet, set as idbSet } from 'idb-keyval'
+import { defineStore } from 'pinia'
 import { CPF_UUID_TO_GROUP } from '~/composables/useSettingsGroups'
 
 /**

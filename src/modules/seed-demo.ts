@@ -1,6 +1,6 @@
 import type { UserModule } from '~/types'
-import { useSettingsStore } from '~/stores/settings'
 import { seedDemoIfEmpty } from '~/composables/useDemoSnapshot'
+import { useSettingsStore } from '~/stores/settings'
 
 /**
  * On first-ever visit the local-first store is empty — seed it with the demo

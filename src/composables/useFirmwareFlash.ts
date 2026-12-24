@@ -1,11 +1,7 @@
-import { computed, ref, watch } from 'vue'
-import log from 'loglevel'
-import { recordAction } from '~/utils/sessionJournal'
 import type { ImageSlot, McubootImage } from '~/lib/smp'
-import { needsPermanentSwap } from '~/utils/firmwareVersion'
+import log from 'loglevel'
+import { computed, ref, watch } from 'vue'
 import {
-  SmpError,
-  SmpTransport,
   hex,
   imageStateRead,
   imageStateWrite,
@@ -14,7 +10,11 @@ import {
   osReset,
   parseMcubootImage,
   sameHash,
+  SmpError,
+  SmpTransport,
 } from '~/lib/smp'
+import { needsPermanentSwap } from '~/utils/firmwareVersion'
+import { recordAction } from '~/utils/sessionJournal'
 
 /**
  * Firmware update over the already-open Bluetooth connection (SMP / MCUmgr).
@@ -35,16 +35,16 @@ import {
  * boot cannot work there.
  */
 
-export type FlashPhase =
-  | 'idle'
-  | 'preparing'
-  | 'uploading'
-  | 'marking'
-  | 'rebooting'
-  | 'awaiting-reconnect'
-  | 'verifying'
-  | 'done'
-  | 'error'
+export type FlashPhase
+  = | 'idle'
+    | 'preparing'
+    | 'uploading'
+    | 'marking'
+    | 'rebooting'
+    | 'awaiting-reconnect'
+    | 'verifying'
+    | 'done'
+    | 'error'
 
 /** How long MCUboot needs to copy the image across slots before it advertises again. */
 const REBOOT_WAIT_MS = 20_000

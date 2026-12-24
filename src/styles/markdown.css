@@ -101,7 +101,11 @@
 }
 
 .prose table {
-  width: 100%;
+  /* A wide table scrolls inside itself, not the whole page. */
+  display: block;
+  overflow-x: auto;
+  width: fit-content;
+  max-width: 100%;
   border-collapse: collapse;
   margin: 14px 0 18px;
   font-family: var(--ck-font-mono);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CURVE_COLUMNS, cellRange, displayToRaw, parseDisplay, rawToDisplay } from '../src/utils/curve-units'
+import { cellRange, CURVE_COLUMNS, displayToRaw, parseDisplay, rawToDisplay } from '../src/utils/curve-units'
 
 const [VARIO, FREQ, , DUTY] = CURVE_COLUMNS
 

@@ -1,15 +1,15 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
+import { describe, expect, it, vi } from 'vitest'
+import { parsePresetJson } from '../src/utils/preset-import'
 import {
-  CURVE_LIMITS,
-  clampSettingValue,
   clampSettings,
+  clampSettingValue,
+  CURVE_LIMITS,
   outOfRangeCount,
 } from '../src/utils/setting-limits'
-import { DeviceRejectedWriteError, describeWriteError, outOfRangeDetail } from '../src/utils/write-errors'
-import { parsePresetJson } from '../src/utils/preset-import'
+import { describeWriteError, DeviceRejectedWriteError, outOfRangeDetail } from '../src/utils/write-errors'
 
 const VARIO_DOTS = '512d6d89-7a6f-461c-983e-902b68d40f56'
 const FREQ_DOTS = '8c090502-81c4-4d29-8d10-6db20607ace9'

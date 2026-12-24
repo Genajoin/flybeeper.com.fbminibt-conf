@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { SettingsGroupKey } from '~/composables/useSettingsGroups'
+import { DEMO_SETTINGS } from '~/composables/useDemoSnapshot'
 /**
  * Second header line on settings panels. Compact, page-header-height
  * bar with a quiet 'SHARE' chip on the right; when the user has unsaved
@@ -10,8 +12,7 @@
  * Anchored to current pathname, so a code generated from /settings/audio
  * carries that path — the recipient lands on the same panel.
  */
-import { CPF_UUID_TO_GROUP, SETTINGS_GROUP_NAV, type SettingsGroupKey } from '~/composables/useSettingsGroups'
-import { DEMO_SETTINGS } from '~/composables/useDemoSnapshot'
+import { CPF_UUID_TO_GROUP, SETTINGS_GROUP_NAV } from '~/composables/useSettingsGroups'
 
 const route = useRoute()
 const settings = useSettingsStore()

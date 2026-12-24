@@ -3,11 +3,6 @@ import path from 'node:path'
 import process from 'node:process'
 import { describe, expect, it, vi } from 'vitest'
 import {
-  SMP_HEADER_SIZE,
-  SmpGroup,
-  SmpImageCmd,
-  SmpOp,
-  SmpTransport,
   cborDecode,
   cborEncode,
   decodeMessage,
@@ -17,6 +12,11 @@ import {
   imageUpload,
   parseMcubootImage,
   sameHash,
+  SMP_HEADER_SIZE,
+  SmpGroup,
+  SmpImageCmd,
+  SmpOp,
+  SmpTransport,
 } from '../src/lib/smp'
 
 // vitest runs with the project root as cwd (see vite.config.ts > test).

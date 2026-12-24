@@ -1,8 +1,8 @@
-import { createPinia } from 'pinia'
 import type { UserModule } from '~/types'
-import { useSettingsStore } from '~/stores/settings'
-import { useSavedDevicesStore } from '~/stores/saved-devices'
+import { createPinia } from 'pinia'
 import { useBluetoothStore } from '~/stores/bluetooth'
+import { useSavedDevicesStore } from '~/stores/saved-devices'
+import { useSettingsStore } from '~/stores/settings'
 
 // Setup Pinia + local-first settings hydration.
 // https://pinia.vuejs.org/

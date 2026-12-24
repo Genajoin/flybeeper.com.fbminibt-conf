@@ -7,8 +7,8 @@ dist-ssr
 node_modules
 .idea/
 *.log
-cypress/downloads
 *.d.ts
+!src/shims.d.ts
 /.env
 /.vscode/extensions.json
 

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { StorageSerializers } from '@vueuse/core'
-import cloneDeep from 'lodash.clonedeep'
-import isEqual from 'lodash.isequal'
+import { cloneDeep, isEqual } from 'es-toolkit'
 import { recordAction } from '~/utils/sessionJournal'
 
 interface iVarioCurves {

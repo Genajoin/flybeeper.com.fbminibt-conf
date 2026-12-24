@@ -1,14 +1,14 @@
+import type { DiagAction, DiagnosticsReport, DiagSample } from '../src/utils/diagnostics'
 import { describe, expect, it } from 'vitest'
-import type { DiagAction, DiagSample, DiagnosticsReport } from '../src/utils/diagnostics'
 import {
-  DIAGNOSTICS_SCHEMA,
-  MAILTO_MAX_LENGTH,
   actionLine,
   batteryScaleWarning,
   batteryTraceSummary,
   boardRevisionText,
+  DIAGNOSTICS_SCHEMA,
   disconnectsWithBattery,
   mailSubject,
+  MAILTO_MAX_LENGTH,
   mailtoUrl,
   pushAction,
   reportFileName,

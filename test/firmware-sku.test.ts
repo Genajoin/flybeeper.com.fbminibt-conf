@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { resolveSku } from '../src/composables/useFirmwareUpdate'
 import { DEVICE_CATALOG } from '../src/composables/useDeviceCatalog'
+import { resolveSku } from '../src/composables/useFirmwareUpdate'
 
 describe('resolveSku — DIS model number → catalog SKU', () => {
   it('resolves the FANET Vario by the model it reports', () => {

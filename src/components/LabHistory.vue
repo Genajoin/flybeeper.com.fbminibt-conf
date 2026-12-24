@@ -72,9 +72,7 @@ const view = computed(() => {
     ...(p.hyst > 0 ? [{ v: p.climbOn + p.hyst, label: `+H ${ms(p.climbOn + p.hyst)}`, cls: 'early' }] : []),
     ...(p.sinkOn >= lo && p.sinkOn <= hi ? [{ v: p.sinkOn, label: `S-ON ${ms(p.sinkOn)}`, cls: 'sink' }] : []),
     ...(lo < 0 && hi > 0 ? [{ v: 0, label: '0', cls: 'zero' }] : []),
-  ].map(r => ({ ...r, y: y(r.v) }))
-    // Threshold labels win over the zero line's when they'd overlap.
-    .filter((r, _, all) => r.cls !== 'zero' || all.every(o => o.cls === 'zero' || Math.abs(o.y - r.y) > 12))
+  ].map(r => ({ ...r, y: y(r.v) })).filter((r, _, all) => r.cls !== 'zero' || all.every(o => o.cls === 'zero' || Math.abs(o.y - r.y) > 12))
 
   return {
     air: line(s => s.air),

@@ -45,6 +45,7 @@ The app discovers any BLE peripheral advertising with the `FB` name prefix and a
 This app uses the [Web Bluetooth API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API), which is **only available in Chromium-based browsers** (Chrome / Edge / Brave / Opera) on Android, Windows, macOS, ChromeOS and Linux.
 
 - **iOS / iPadOS**: Safari has no Web Bluetooth. Use [Bluefy](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055), a free third-party browser that adds Web BLE support — the configurator detects iOS and offers a one-tap deeplink.
+- **Linux**: Chrome keeps Web Bluetooth off by default — enable `chrome://flags/#enable-web-bluetooth`.
 - **Firefox**: no Web Bluetooth (intentionally not implemented).
 - The page must be served over **HTTPS** (or `localhost`) — browsers gate `navigator.bluetooth` behind a secure context. The configurator detects insecure-context loads and surfaces a clear `HTTPS required` message.
 
@@ -57,26 +58,28 @@ This app uses the [Web Bluetooth API](https://developer.mozilla.org/en-US/docs/W
 - **UnoCSS** atomic styling + custom design tokens
 - **vue-i18n** with YAML locales
 - **vite-plugin-pwa** for the PWA service worker + manifest
-- [**unplugin-vue-router**](https://github.com/posva/unplugin-vue-router) for file-based routing
-- TypeScript end-to-end, ESLint ([@antfu/eslint-config](https://github.com/antfu/eslint-config)), Vitest, Cypress
+- [**Vue Router**](https://router.vuejs.org) with its built-in file-based routing
+- TypeScript end-to-end, ESLint ([@antfu/eslint-config](https://github.com/antfu/eslint-config)), Vitest, Puppeteer
 
 ---
 
 ## Development
 
 ```sh
-pnpm install              # corepack-pinned to pnpm 8
+pnpm install              # Node ≥ 22.22, pnpm version pinned in package.json
 pnpm dev                  # vite dev on :5173, --host for LAN testing
 pnpm dev-local            # vite dev on :3333, --open (laptop only)
 pnpm build                # vite-ssg static prerender → dist/
-pnpm preview              # preview the built dist/ over HTTPS
+pnpm preview              # preview the built dist/
 pnpm typecheck            # vue-tsc --noEmit
 pnpm lint                 # eslint .
 pnpm test                 # vitest (jsdom)
-pnpm test:e2e             # cypress open
+pnpm test:e2e             # headless Chrome against dist/ (run pnpm build first)
 ```
 
-Note: Web Bluetooth needs a secure context, so for BLE testing on a phone over the LAN, use a Cloudflare Pages deploy preview or run `pnpm preview-https` — plain `vite --host` over HTTP won't expose `navigator.bluetooth`.
+Note: Web Bluetooth needs a secure context, so for BLE testing on a phone over the LAN, use a Cloudflare Pages deploy preview — plain `vite --host` over HTTP won't expose `navigator.bluetooth`.
+
+`pnpm test:e2e` opens every page in three languages at phone width, then drives the app against a virtual mini BT (Chrome's Bluetooth emulation): pairing, reading, applying, refused writes, lost links. No hardware needed; Chrome is taken from `/usr/bin/google-chrome` (see `test/e2e/harness.mjs`).
 
 ---
 
@@ -84,8 +87,8 @@ Note: Web Bluetooth needs a secure context, so for BLE testing on a phone over t
 
 Pure static output (`dist/`) — drop into any static host.
 
-- **[Cloudflare Pages](./.github/workflows/deploy.yml)** — production deploy (project `flybeeper-config`). Build: `pnpm build`, publish: `dist`, Node 20.
-- **Cloudflare Pages** — supported via `public/_redirects` (SPA fallback) and `public/_headers` (manifest MIME + asset caching). Set build command `pnpm build`, output dir `dist`, Node 20, and enable Corepack to honour the pinned pnpm version.
+- **[Cloudflare Pages](./.github/workflows/deploy.yml)** — production deploy (project `flybeeper-config`). Build: `pnpm build`, publish: `dist`, Node 24.
+- **Cloudflare Pages** — supported via `public/_redirects` (SPA fallback) and `public/_headers` (manifest MIME + asset caching). Set build command `pnpm build`, output dir `dist`, Node 24, and enable Corepack to honour the pinned pnpm version.
 
 ---
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
-import { readPresetFromUrl } from '~/utils/preset-share'
 import { useSharedPresetStore } from '~/stores/shared-preset'
+import { readPresetFromUrl } from '~/utils/preset-share'
 
 useHead({
   title: 'FlyBeeper Configurator',

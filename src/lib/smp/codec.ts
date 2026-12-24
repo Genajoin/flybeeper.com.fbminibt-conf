@@ -57,15 +57,15 @@ export interface SmpMessage {
   payload: CborValue
 }
 
-export type CborValue =
-  | number
-  | bigint
-  | string
-  | boolean
-  | null
-  | Uint8Array
-  | CborValue[]
-  | { [key: string]: CborValue }
+export type CborValue
+  = | number
+    | bigint
+    | string
+    | boolean
+    | null
+    | Uint8Array
+    | CborValue[]
+    | { [key: string]: CborValue }
 
 export function encodeHeader(h: SmpHeader): Uint8Array {
   const out = new Uint8Array(SMP_HEADER_SIZE)

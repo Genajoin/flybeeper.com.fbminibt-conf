@@ -1,5 +1,5 @@
 import type { CborValue, SmpMessage } from './codec'
-import { SMP_HEADER_SIZE, SmpOp, decodeHeader, decodeMessage, encodeMessage } from './codec'
+import { decodeHeader, decodeMessage, encodeMessage, SMP_HEADER_SIZE, SmpOp } from './codec'
 
 /**
  * SMP over Bluetooth LE: one characteristic carries both requests (write) and
@@ -154,7 +154,7 @@ export class SmpTransport {
   private async write(frame: Uint8Array, signal?: AbortSignal): Promise<void> {
     const useWithoutResponse
       = this.characteristic.properties?.writeWithoutResponse !== false
-      && typeof this.characteristic.writeValueWithoutResponse === 'function'
+        && typeof this.characteristic.writeValueWithoutResponse === 'function'
 
     for (let offset = 0; offset < frame.length; offset += this.writeChunkSize) {
       signal?.throwIfAborted()

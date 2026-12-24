@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import type { BleCharacteristic } from '~/utils/BleCharacteristic'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { formatSpanSec, sparkGeometry, traceStats, trimTrace } from '~/utils/traceStats'
 
 const bt = useBluetoothStore()
@@ -117,7 +117,9 @@ const alt = computed(() => {
   return null
 })
 const temp = computed(() => cells.value[TEMP_UUID].value)
-const bat = computed(() => cells.value[BAT_UUID].value ?? cells.value[BAT_LVL_UUID].value)
+// Voltage where the device reports it, the standard level in percent otherwise.
+const batIsVolts = computed(() => cells.value[BAT_UUID].value !== null)
+const bat = computed(() => batIsVolts.value ? cells.value[BAT_UUID].value : cells.value[BAT_LVL_UUID].value)
 
 function fmt(v: number | null, digits = 1): string {
   return v === null ? '—' : v.toFixed(digits)
@@ -167,10 +169,10 @@ const cellViews = computed(() => [
   },
   {
     label: t('dashboard.bat'),
-    value: fmt(bat.value, 2),
-    unit: 'V',
-    digits: 2,
-    trace: cells.value[BAT_UUID].trace.length > 1 ? cells.value[BAT_UUID].trace : cells.value[BAT_LVL_UUID].trace,
+    value: fmt(bat.value, batIsVolts.value ? 2 : 0),
+    unit: batIsVolts.value ? 'V' : '%',
+    digits: batIsVolts.value ? 2 : 0,
+    trace: cells.value[batIsVolts.value ? BAT_UUID : BAT_LVL_UUID].trace,
   },
 ].map(c => ({ ...c, spark: sparkGeometry(c.trace), corners: traceCorners(c.trace, c.digits) })))
 </script>

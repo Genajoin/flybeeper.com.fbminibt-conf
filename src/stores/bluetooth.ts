@@ -1,11 +1,11 @@
-import { defineStore } from 'pinia'
-import log from 'loglevel'
-import { SMP_CHARACTERISTIC_UUID, SMP_SERVICE_UUID } from '~/lib/smp'
-import { BleCharacteristicImpl, normalizeUuid } from '~/utils/BleCharacteristic'
-import { useSettingsStore } from '~/stores/settings'
 import type { SettingsLocal } from '~/stores/settings'
-import { useSavedDevicesStore } from '~/stores/saved-devices'
+import log from 'loglevel'
+import { defineStore } from 'pinia'
 import { CPF_RESTART_REQUIRED_UUIDS } from '~/composables/useSettingsGroups'
+import { SMP_CHARACTERISTIC_UUID, SMP_SERVICE_UUID } from '~/lib/smp'
+import { useSavedDevicesStore } from '~/stores/saved-devices'
+import { useSettingsStore } from '~/stores/settings'
+import { BleCharacteristicImpl, normalizeUuid } from '~/utils/BleCharacteristic'
 
 // Upper bound on a single gatt.connect(). The chooser-less reconnect /
 // auto-connect paths can target a device that is powered off or out of range —
@@ -336,6 +336,12 @@ export const useBluetoothStore = defineStore('bluetoothStore', {
             this.staleGattCache = true
         }
         const services = [...servicesByUuid.values()]
+        if (gen !== this.connectGen)
+          return
+
+        // From here on a lost link has to end the attempt (see onDisconnected).
+        // Not earlier: the forced rediscovery above drops the link on purpose.
+        device.addEventListener('gattserverdisconnected', this.onDisconnected)
 
         this.isConnecting = false
         this.isFetching = true
@@ -385,7 +391,8 @@ export const useBluetoothStore = defineStore('bluetoothStore', {
           this.fss.miniBtSimulation.characteristic = characteristics.find(ch => normalizeUuid(ch.uuid) === '904baf04-5814-11ee-8c99-0242ac120002') ?? null
         }
 
-        this.device.addEventListener('gattserverdisconnected', this.onDisconnected)
+        if (gen !== this.connectGen)
+          return
 
         // Eager-initialize every FlyBeeper Settings Service characteristic so
         // panels render without lazy per-visit reads. Await the batch before
@@ -458,6 +465,12 @@ export const useBluetoothStore = defineStore('bluetoothStore', {
         }
       }
       catch (error) {
+        // Cancelled or lost mid-way: whoever ended this attempt has already
+        // cleaned up, and a newer one may own the state by now.
+        if (gen !== this.connectGen) {
+          log.debug('superseded connect attempt failed', error)
+          return
+        }
         log.error('Error during device connect:', error)
         this.errorMessage = error instanceof Error ? error.message : String(error)
         this.connectGen++
@@ -470,6 +483,9 @@ export const useBluetoothStore = defineStore('bluetoothStore', {
         this.bleCharacteristics = []
         this.device = null
         this.isConnected = false
+        // The slot was switched to this device before connecting; offline
+        // edits must not land in it.
+        void useSettingsStore().loadSlot('__demo__')
       }
     },
 
@@ -572,6 +588,8 @@ export const useBluetoothStore = defineStore('bluetoothStore', {
      */
     repickDevice() {
       this.connectGen++
+      this.isConnecting = false
+      this.isFetching = false
       try {
         this.device?.gatt?.disconnect()
       }
@@ -579,8 +597,6 @@ export const useBluetoothStore = defineStore('bluetoothStore', {
       this.bleCharacteristics = []
       this.device = null
       this.isConnected = false
-      this.isConnecting = false
-      this.isFetching = false
       this.staleGattCache = false
       return this.connectToRequestDevice()
     },
@@ -616,14 +632,16 @@ export const useBluetoothStore = defineStore('bluetoothStore', {
       // attempt we're aborting won't increment fetchProgress / flip flags on
       // top of the next connectToDevice attempt.
       this.connectGen++
+      // Before the disconnect: its event fires synchronously, and onDisconnected
+      // must not mistake a cancelled attempt for a lost link.
+      this.isConnecting = false
+      this.isFetching = false
       try {
         this.device?.gatt?.disconnect()
       }
       catch { /* device already gone or never paired */ }
       this.bleCharacteristics = []
       this.device = null
-      this.isConnecting = false
-      this.isFetching = false
       this.isConnected = false
       this.fetchProgress = 0
       this.fetchTotal = 0
@@ -648,6 +666,17 @@ export const useBluetoothStore = defineStore('bluetoothStore', {
       // GATT, this is the belt to its braces.
       for (const ch of this.bleCharacteristics)
         ch.unsubscribeFromNotifications().catch(() => { /* link gone */ })
+
+      // The link died while settings were still being read. End the attempt here:
+      // left alone it kept retrying dead reads behind a spinner, then declared
+      // itself connected with a partial snapshot and no device.
+      if (this.isFetching || this.isConnecting) {
+        this.connectGen++
+        this.isConnecting = false
+        this.isFetching = false
+        this.errorMessage = 'Connection lost while reading the settings — keep the device close and try again'
+        log.warn('link lost while reading settings', this.devName)
+      }
 
       this.isConnected = false
       this.isDisconnecting = false

@@ -1,6 +1,6 @@
-import { StorageSerializers } from '@vueuse/core'
 import type { SettingsLocal } from '~/stores/settings'
 import type { ProfileScope, SoundProfile } from '~/utils/sound-profiles'
+import { StorageSerializers } from '@vueuse/core'
 import { matchProfile, newProfileId, pickScope, uniqueName } from '~/utils/sound-profiles'
 
 /**

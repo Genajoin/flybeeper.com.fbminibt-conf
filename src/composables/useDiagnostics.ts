@@ -1,20 +1,19 @@
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import type { Router } from 'vue-router'
+import type { BleCharacteristicImpl as BleCharacteristic } from '~/utils/BleCharacteristic'
+import type { DiagCharacteristic, DiagnosticsReport } from '~/utils/diagnostics'
+import type { DeviceInfo, DeviceRecord } from '~/utils/sessionJournal'
 import log from 'loglevel'
-import { SmpTransport, bootloaderInfo, hex, imageStateRead, osInfo } from '~/lib/smp'
-import { ensureLocaleMessages, i18n } from '~/modules/i18n'
-import { otaInProgress, useFirmwareFlash } from '~/composables/useFirmwareFlash'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { DEMO_SETTINGS } from '~/composables/useDemoSnapshot'
+import { otaInProgress, useFirmwareFlash } from '~/composables/useFirmwareFlash'
+import { bootloaderInfo, hex, imageStateRead, osInfo, SmpTransport } from '~/lib/smp'
+import { ensureLocaleMessages, i18n } from '~/modules/i18n'
 import { useSettingsStore } from '~/stores/settings'
 import { useSharedPresetStore } from '~/stores/shared-preset'
-import type { BleCharacteristicImpl as BleCharacteristic } from '~/utils/BleCharacteristic'
 import { normalizeUuid } from '~/utils/BleCharacteristic'
-import { gattOp } from '~/utils/gattQueue'
 import { CURVE_COLUMNS } from '~/utils/curve-units'
-import { getSessionLog } from '~/utils/sessionLog'
-import type { DiagCharacteristic, DiagnosticsReport } from '~/utils/diagnostics'
 import { DIAGNOSTICS_SCHEMA } from '~/utils/diagnostics'
-import type { DeviceInfo, DeviceRecord } from '~/utils/sessionJournal'
+import { gattOp } from '~/utils/gattQueue'
 import {
   beginDevice,
   currentDevice,
@@ -29,6 +28,7 @@ import {
   recordSample,
   setFirmware,
 } from '~/utils/sessionJournal'
+import { getSessionLog } from '~/utils/sessionLog'
 
 /**
  * Diagnostics collection, in two parts.

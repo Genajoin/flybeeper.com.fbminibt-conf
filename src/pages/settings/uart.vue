@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import type { BleCharacteristic } from '~/utils/BleCharacteristic'
+import { computed } from 'vue'
 
 const { t, te } = useI18n()
 const cpfChars = useCpfGroup('uart')
@@ -80,7 +80,7 @@ const protocolOptions = [
   /* Shared 2-column grid for TheSetting rows (display:contents at the
    * child level). Left-aligned on mobile, centred on tablet+. */
   display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns: max-content minmax(0, max-content);
   align-items: center;
   justify-content: start;
   column-gap: 16px;

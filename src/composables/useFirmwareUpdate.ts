@@ -1,6 +1,6 @@
 import { computed } from 'vue'
-import { compareFwVersions, stripGitDescribe } from '~/utils/firmwareVersion'
 import { DEVICE_CATALOG } from '~/composables/useDeviceCatalog'
+import { compareFwVersions, stripGitDescribe } from '~/utils/firmwareVersion'
 
 export function resolveSku(model: string | null | undefined): string | null {
   if (!model)

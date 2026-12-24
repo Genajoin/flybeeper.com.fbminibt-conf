@@ -72,7 +72,7 @@ function freqLabel(): string {
    *  - Tablet ≥720px: centre the whole block.
    *  - Wide ≥960px: lay out two field-pairs per row to use the space. */
   display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns: max-content minmax(0, max-content);
   align-items: center;
   justify-content: start;
   column-gap: 16px;

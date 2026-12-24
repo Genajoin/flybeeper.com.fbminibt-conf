@@ -1,9 +1,10 @@
 import type { Ref } from 'vue'
-import { computed, ref, watch } from 'vue'
+import type { SettingsGroupKey } from '~/composables/useSettingsGroups'
 import QRCode from 'qrcode'
-import { buildShareUrl } from '~/utils/preset-share'
+import { computed, ref, watch } from 'vue'
+import { CPF_UUID_TO_GROUP } from '~/composables/useSettingsGroups'
 import { parsePresetJson, presetNameFromFilename } from '~/utils/preset-import'
-import { CPF_UUID_TO_GROUP, type SettingsGroupKey } from '~/composables/useSettingsGroups'
+import { buildShareUrl } from '~/utils/preset-share'
 
 /**
  * Shared codec / QR generator used by both the standalone /share page

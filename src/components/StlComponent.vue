@@ -16,13 +16,15 @@ const pos = props.pos
 // without form; we tint the default white MeshPhongMaterial to a warm
 // near-black inside onSceneLoad. Light rig keeps a single key + a
 // signal-orange rim so the silhouette reads against ck-bg.
+// Intensities are in three.js physical units, hence the factor of pi. The two
+// fill lights are directional because a point light now fades with distance.
 const light = [
-  { type: 'AmbientLight', color: '#9a9890', intensity: 0.5 },
-  { type: 'HemisphereLight', skyColor: '#f5f4ee', groundColor: '#3a3a36', intensity: 0.55 },
-  { type: 'DirectionalLight', position: { x: 30, y: 25, z: 60 }, color: '#ffffff', intensity: 0.55 },
-  { type: 'DirectionalLight', position: { x: -30, y: -10, z: -40 }, color: '#ff6a00', intensity: 0.35 },
-  { type: 'PointLight', position: { x: -20, y: -90, z: -20 }, color: '#ece9dd', intensity: 0.3 },
-  { type: 'PointLight', position: { x: 0, y: 40, z: -70 }, color: '#ece9dd', intensity: 0.3 },
+  { type: 'AmbientLight', color: '#9a9890', intensity: 1.57 },
+  { type: 'HemisphereLight', skyColor: '#f5f4ee', groundColor: '#3a3a36', intensity: 1.73 },
+  { type: 'DirectionalLight', position: { x: 30, y: 25, z: 60 }, color: '#ffffff', intensity: 1.73 },
+  { type: 'DirectionalLight', position: { x: -30, y: -10, z: -40 }, color: '#ff6a00', intensity: 1.10 },
+  { type: 'DirectionalLight', position: { x: -20, y: -90, z: -20 }, color: '#ece9dd', intensity: 0.94 },
+  { type: 'DirectionalLight', position: { x: 0, y: 40, z: -70 }, color: '#ece9dd', intensity: 0.94 },
 ]
 
 function onSceneLoad(scene) {
@@ -103,5 +105,6 @@ watch(windowPosition, (newValue) => {
 .view3d {
   display: flex;
   justify-content: center;
+  overflow: hidden;
 }
 </style>

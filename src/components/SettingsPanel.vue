@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import log from 'loglevel'
-import cloneDeep from 'lodash.clonedeep'
-import type { BleCharacteristic } from '~/utils/BleCharacteristic'
 import type { SettingsGroupKey } from '~/composables/useSettingsGroups'
+import type { BleCharacteristic } from '~/utils/BleCharacteristic'
+import { cloneDeep } from 'es-toolkit'
+import log from 'loglevel'
+import { DEMO_SETTINGS } from '~/composables/useDemoSnapshot'
 import {
   CPF_RESTART_REQUIRED_UUIDS,
   CPF_UUID_TO_GROUP,
   SETTINGS_GROUP_NAV,
 } from '~/composables/useSettingsGroups'
-import { DEMO_SETTINGS } from '~/composables/useDemoSnapshot'
 import { describeWriteError } from '~/utils/write-errors'
 
 const props = defineProps<{

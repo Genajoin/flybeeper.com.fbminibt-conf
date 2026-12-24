@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // In-memory stand-in for idb-keyval — the settings store persists on every
 // slot swap and we do not want a real IndexedDB in unit tests.

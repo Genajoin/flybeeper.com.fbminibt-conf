@@ -1,5 +1,5 @@
-import { defineStore } from 'pinia'
 import type { SettingsLocal } from '~/stores/settings'
+import { defineStore } from 'pinia'
 import { clampSettings } from '~/utils/setting-limits'
 
 /**

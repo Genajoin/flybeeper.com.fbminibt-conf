@@ -1,11 +1,11 @@
-FROM node:20-alpine as build-stage
+FROM node:24-alpine as build-stage
 
 WORKDIR /app
 RUN corepack enable
 
-COPY .npmrc package.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN --mount=type=cache,id=pnpm-store,target=/root/.pnpm-store \
-    pnpm install
+    pnpm install --frozen-lockfile
 
 COPY . .
 RUN pnpm build

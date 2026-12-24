@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import type { BleCharacteristic } from '~/utils/BleCharacteristic'
+import { computed } from 'vue'
 
 const { t, te } = useI18n()
 const cpfChars = useCpfGroup('behaviour')
@@ -45,7 +45,7 @@ const list = computed(() => cpfChars.value)
    * mobile — a single centred column on a narrow viewport feels lost —
    * and centred at tablet+ where there's whitespace to balance. */
   display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns: max-content minmax(0, max-content);
   align-items: center;
   justify-content: start;
   column-gap: 16px;

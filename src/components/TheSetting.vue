@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import type { BleCharacteristic } from '~/utils/BleCharacteristic.js'
+import { computed } from 'vue'
 
 const props = defineProps<{ cha: BleCharacteristic }>()
 const emit = defineEmits<{ (e: 'change'): void }>()

@@ -10,9 +10,9 @@
  * useToneSynth — one synth per component instance).
  */
 
-import { DEMO_SETTINGS } from '~/composables/useDemoSnapshot'
 import type { Scenario } from '~/composables/useThresholdLab'
 import { SIM_MAX_MS, SIM_MIN_MS } from '~/composables/useCurveZoom'
+import { DEMO_SETTINGS } from '~/composables/useDemoSnapshot'
 import { demoRequested, startBuzzerEmulator } from '~/composables/useThresholdLab'
 import { recordAction } from '~/utils/sessionJournal'
 
