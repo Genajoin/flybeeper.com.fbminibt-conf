@@ -134,7 +134,7 @@ function repairCpfValue(uuid: string, value: unknown): unknown {
     const dots = value as number[]
     const looksLikeMetres
       = dots.some(v => !Number.isInteger(v))
-      || dots.every(v => Math.abs(v) <= 50)
+        || dots.every(v => Math.abs(v) <= 50)
     return looksLikeMetres ? dots.map(v => Math.round(v * 100)) : dots
   }
   if (uuid === POWER_OFF_UUID && typeof value === 'number' && value > 0 && value <= 24)

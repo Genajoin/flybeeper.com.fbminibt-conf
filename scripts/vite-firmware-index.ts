@@ -1,7 +1,7 @@
+import type { Plugin } from 'vite'
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
-import type { Plugin } from 'vite'
 
 /**
  * Scans public/firmware/<sku>/ for `app_update.<MAJOR.MINOR.PATCH>.bin`

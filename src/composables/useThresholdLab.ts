@@ -1,12 +1,12 @@
 import type { Reason, ThresholdParams } from '~/utils/threshold-model'
 import {
-  DEFAULT_AVERAGE_MS,
-  FIRMWARE_TICK_MS,
   averageStep,
   decide,
+  DEFAULT_AVERAGE_MS,
   effectiveThresholds,
   emaStep,
   emaValue,
+  FIRMWARE_TICK_MS,
   firmwareParams,
   isWeakening,
   soundParams,
@@ -124,12 +124,12 @@ export function useThresholdLab() {
   const params = computed<ThresholdParams>(() => logic.legacy.value
     ? firmwareParams(readCmS(CLIMB_ON_UUID) ?? 5, readCmS(SINK_ON_UUID) ?? -250, readCmS(HYST_UUID) ?? 25)
     : soundParams(
-      readCmS(CLIMB_ON_UUID) ?? 5,
-      readCmS(CLIMB_OFF_UUID),
-      readCmS(SINK_ON_UUID) ?? -250,
-      readCmS(SINK_OFF_UUID),
-      readCmS(HYST_UUID) ?? 25,
-    ))
+        readCmS(CLIMB_ON_UUID) ?? 5,
+        readCmS(CLIMB_OFF_UUID),
+        readCmS(SINK_ON_UUID) ?? -250,
+        readCmS(SINK_OFF_UUID),
+        readCmS(HYST_UUID) ?? 25,
+      ))
 
   const zones = computed(() => zonesFor(params.value))
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { useSharedPresetStore } from '~/stores/shared-preset'
-import { useSettingsStore } from '~/stores/settings'
 import { requestDemo } from '~/composables/useThresholdLab'
+import { useSettingsStore } from '~/stores/settings'
+import { useSharedPresetStore } from '~/stores/shared-preset'
 import { pickScope } from '~/utils/sound-profiles'
 
 const shared = useSharedPresetStore()

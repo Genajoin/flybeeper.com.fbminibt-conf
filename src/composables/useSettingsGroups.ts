@@ -7,14 +7,14 @@
  * POWER, UART, SIMULATOR, FIRMWARE, TERMINAL.
  */
 
-export type SettingsGroupKey =
-  | 'audio'
-  | 'curves'
-  | 'behaviour'
-  | 'uart'
-  | 'power'
-  | 'fanet'
-  | 'tas'
+export type SettingsGroupKey
+  = | 'audio'
+    | 'curves'
+    | 'behaviour'
+    | 'uart'
+    | 'power'
+    | 'fanet'
+    | 'tas'
 
 export interface SettingsGroupNav {
   key: SettingsGroupKey

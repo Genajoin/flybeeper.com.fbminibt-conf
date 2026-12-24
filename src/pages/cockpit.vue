@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import type { Hotspot } from '~/components/DeviceTopdown.vue'
-import { CPF_UUID_TO_GROUP, type SettingsGroupKey } from '~/composables/useSettingsGroups'
+import type { SettingsGroupKey } from '~/composables/useSettingsGroups'
+import { computed } from 'vue'
+import { CPF_UUID_TO_GROUP } from '~/composables/useSettingsGroups'
 
 const bt = useBluetoothStore()
 const { t, locale } = useI18n()

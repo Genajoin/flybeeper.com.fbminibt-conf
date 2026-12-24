@@ -1,6 +1,7 @@
+import type { SettingsGroupKey } from '~/composables/useSettingsGroups'
 import type { BleCharacteristic, LogEntry } from '~/utils/BleCharacteristic'
-import { CPF_UUID_TO_GROUP, type SettingsGroupKey } from '~/composables/useSettingsGroups'
 import { DEMO_SETTINGS, VIRTUAL_CPF_FORMAT } from '~/composables/useDemoSnapshot'
+import { CPF_UUID_TO_GROUP } from '~/composables/useSettingsGroups'
 
 /**
  * Module-level cache of virtual chars by UUID. A page may remount or two

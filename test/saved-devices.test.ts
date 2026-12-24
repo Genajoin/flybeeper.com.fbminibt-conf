@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // In-memory stand-in for idb-keyval so the store's hydrate/persist run without
 // a real IndexedDB. The map persists across get/set within a test.

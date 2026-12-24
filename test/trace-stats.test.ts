@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { TRACE_MAX_AGE_MS, TRACE_MAX_POINTS, formatSpanSec, sparkGeometry, traceStats, trimTrace } from '../src/utils/traceStats'
+import { formatSpanSec, sparkGeometry, TRACE_MAX_AGE_MS, TRACE_MAX_POINTS, traceStats, trimTrace } from '../src/utils/traceStats'
 
 describe('traceStats', () => {
   it('needs at least two points to have an extent', () => {

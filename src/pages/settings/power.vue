@@ -47,7 +47,7 @@ function labelFor(ch: BleCharacteristic): string {
    * grid — keeps the value/label seam aligned across boolean and numeric
    * rows. Left-aligned on mobile, centred on tablet+. */
   display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns: max-content minmax(0, max-content);
   align-items: center;
   justify-content: start;
   column-gap: 16px;

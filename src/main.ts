@@ -1,10 +1,10 @@
-import { ViteSSG } from 'vite-ssg'
+import type { UserModule } from './types'
 import { setupLayouts } from 'virtual:generated-layouts'
 
+import { ViteSSG } from 'vite-ssg'
 // import Previewer from 'virtual:vue-component-preview'
-import { routes } from 'vue-router/auto/routes'
+import { routes } from 'vue-router/auto-routes'
 import App from './App.vue'
-import type { UserModule } from './types'
 import '@unocss/reset/tailwind.css'
 import './styles/main.css'
 import 'uno.css'
@@ -20,10 +20,17 @@ export const createApp = ViteSSG(
     routes: autoRoutes,
     base: import.meta.env.BASE_URL,
   },
-  (ctx) => {
-    // install all modules under `modules/`
-    Object.values(import.meta.glob<{ install: UserModule }>('./modules/*.ts', { eager: true }))
-      .forEach(i => i.install?.(ctx))
-    // ctx.app.use(Previewer)
+  async (ctx) => {
+    // install all modules under `modules/` — all started in order, and all
+    // finished before vite-ssg mounts the app. Without the wait a locale chunk
+    // arriving later than the page chunk mounted the app before vue-i18n was
+    // installed: useI18n() threw and the page went blank on a slow link.
+    // One failing module (say, IndexedDB blocked) must not stop the mount.
+    const modules = Object.values(import.meta.glob<{ install: UserModule }>('./modules/*.ts', { eager: true }))
+    const results = await Promise.allSettled(modules.map(async m => m.install?.(ctx)))
+    for (const r of results) {
+      if (r.status === 'rejected')
+        console.error('[boot] module install failed', r.reason)
+    }
   },
 )

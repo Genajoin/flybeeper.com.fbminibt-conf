@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { compareFwVersions, stripGitDescribe } from '~/utils/firmwareVersion'
 import { resolveSku } from '~/composables/useFirmwareUpdate'
+import { compareFwVersions, stripGitDescribe } from '~/utils/firmwareVersion'
 
 const bt = useBluetoothStore()
 

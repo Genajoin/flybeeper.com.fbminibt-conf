@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import type { SettingsGroupKey } from '~/composables/useSettingsGroups'
 import { useInstallPrompt } from '~/composables/useInstallPrompt'
-import { CPF_UUID_TO_GROUP, type SettingsGroupKey } from '~/composables/useSettingsGroups'
+import { CPF_UUID_TO_GROUP } from '~/composables/useSettingsGroups'
 
 const { t } = useI18n()
 const bt = useBluetoothStore()

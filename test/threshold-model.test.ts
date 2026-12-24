@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
 import type { ThresholdParams, ToneSide } from '../src/utils/threshold-model'
+import { describe, expect, it } from 'vitest'
 import {
   averageStep,
   decide,
@@ -83,33 +83,33 @@ describe('threshold model', () => {
   })
 
   it('after-sink window: stuck in the window means the tone never stops', () => {
-    const trace = [...Array.from({ length: 20 }, () => -150), ...Array.from({ length: 500 }, () => -20)]
+    const trace = [...Array.from<number>({ length: 20 }).fill(-150), ...Array.from<number>({ length: 500 }).fill(-20)]
     expect(run(AFTER_SINK_WINDOW, trace).at(-1)).toBe(true)
   })
 
   it('trend hysteresis cuts a fading climb early, a steady one keeps sounding', () => {
     const p: ThresholdParams = { climbOn: 5, climbOff: 5, sinkOn: -250, sinkOff: -250, hyst: 25 }
-    const fading = [...Array.from({ length: 30 }, () => 200), ...Array.from({ length: 60 }, (_, i) => 200 - i * 3)]
+    const fading = [...Array.from<number>({ length: 30 }).fill(200), ...Array.from({ length: 60 }, (_, i) => 200 - i * 3)]
     const out = run(p, fading)
     const offAt = fading[out.lastIndexOf(true) + 1]
     expect(offAt).toBeGreaterThan(5)
     expect(offAt).toBeLessThanOrEqual(30)
-    expect(run(p, Array.from({ length: 50 }, () => 20)).at(-1)).toBe(true)
+    expect(run(p, Array.from<number>({ length: 50 }).fill(20)).at(-1)).toBe(true)
   })
 
   it('a slow fade (0.2 m/s per second, the demo) already exits early at ClimbOn + hyst', () => {
-    const trace = [...Array.from({ length: 25 }, () => 100), ...ramp(100, -100, 0.2)]
+    const trace = [...Array.from<number>({ length: 25 }).fill(100), ...ramp(100, -100, 0.2)]
     expect(offAt(CLIMB_HOLD, trace)).toBe(15)
   })
 
   it('early exit beats the ClimbOff hold on a fade; hyst = 0 gives the hold back', () => {
-    const trace = [...Array.from({ length: 25 }, () => 100), ...ramp(100, -100, 0.2)]
+    const trace = [...Array.from<number>({ length: 25 }).fill(100), ...ramp(100, -100, 0.2)]
     expect(offAt({ ...CLIMB_HOLD, hyst: 25 }, trace)).toBe(35)
     expect(offAt({ ...CLIMB_HOLD, hyst: 0 }, trace)).toBe(-40)
   })
 
   it('a thermal dropping out (2 m/s per second) exits early at ClimbOn + hyst', () => {
-    const trace = [...Array.from({ length: 25 }, () => 150), ...ramp(150, -100, 2)]
+    const trace = [...Array.from<number>({ length: 25 }).fill(150), ...ramp(150, -100, 2)]
     const v = offAt(CLIMB_HOLD, trace)!
     expect(v).toBeGreaterThan(0)
     expect(v).toBeLessThanOrEqual(15)
@@ -117,7 +117,7 @@ describe('threshold model', () => {
 
   it('hyst = 0 switches the trend logic off: even a drop-out holds to ClimbOff', () => {
     const p = { ...CLIMB_HOLD, hyst: 0 }
-    const trace = [...Array.from({ length: 25 }, () => 150), ...ramp(150, -100, 2)]
+    const trace = [...Array.from<number>({ length: 25 }).fill(150), ...ramp(150, -100, 2)]
     // 8 cm per tick at this rate: the first sample at or below −0.40.
     const v = offAt(p, trace)!
     expect(v).toBeLessThanOrEqual(-40)

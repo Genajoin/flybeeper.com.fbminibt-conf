@@ -93,14 +93,14 @@ export function effectiveThresholds(p: ThresholdParams, weakening: boolean) {
   }
 }
 
-export type Reason =
-  | 'climb' // above the climb-on threshold
-  | 'sink' // below the sink-on threshold
-  | 'climb-hold' // on, held by memory between ClimbOff and ClimbOn
-  | 'sink-hold' // on, held by memory between SinkOn and SinkOff (after-sink window)
-  | 'quiet' // off, inside the silent window
-  | 'quiet-early' // off because the climb is weakening (early exit)
-  | 'quiet-memory' // off, inside a memory zone entered from the silent side
+export type Reason
+  = | 'climb' // above the climb-on threshold
+    | 'sink' // below the sink-on threshold
+    | 'climb-hold' // on, held by memory between ClimbOff and ClimbOn
+    | 'sink-hold' // on, held by memory between SinkOn and SinkOff (after-sink window)
+    | 'quiet' // off, inside the silent window
+    | 'quiet-early' // off because the climb is weakening (early exit)
+    | 'quiet-memory' // off, inside a memory zone entered from the silent side
 
 export type ToneSide = 'climb' | 'sink'
 

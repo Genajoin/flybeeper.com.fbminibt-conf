@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { ProfileScope, SoundProfile } from '~/utils/sound-profiles'
-import { recordAction } from '~/utils/sessionJournal'
-import { pickScope, profileToJson, profilesFromJson, profilesToJson } from '~/utils/sound-profiles'
 import { presetNameFromFilename } from '~/utils/preset-import'
+import { recordAction } from '~/utils/sessionJournal'
+import { pickScope, profilesFromJson, profilesToJson, profileToJson } from '~/utils/sound-profiles'
 
 /**
  * "My profiles" picker for one part of the sound: the curves, or when it

@@ -1,5 +1,5 @@
-import log from 'loglevel'
 import type { UserModule } from '~/types'
+import log from 'loglevel'
 import { recordLog } from '~/utils/sessionLog'
 
 // Диагностика на проде включается вручную: `?debug=1` в адресе (запоминается)

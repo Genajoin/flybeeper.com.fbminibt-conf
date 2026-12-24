@@ -6,16 +6,16 @@
  */
 import { computed } from 'vue'
 
-export type IconName =
-  | 'arrow-right' | 'arrow-left' | 'chevron' | 'close'
-  | 'bluetooth' | 'bluetooth-off' | 'wifi' | 'rssi' | 'battery'
-  | 'check' | 'alert' | 'info' | 'cross-circle'
-  | 'share' | 'download' | 'upload' | 'copy' | 'qr' | 'refresh'
-  | 'vario' | 'led' | 'buzzer' | 'button' | 'thermal' | 'install'
-  | 'menu' | 'more' | 'plus' | 'settings'
-  | 'home' | 'sun' | 'moon' | 'language' | 'meter' | 'terminal'
-  | 'pressure' | 'pressure-filled' | 'game-console' | 'wind' | 'radio' | 'satellite'
-  | 'changelog' | 'book' | 'cart' | 'external'
+export type IconName
+  = | 'arrow-right' | 'arrow-left' | 'chevron' | 'close'
+    | 'bluetooth' | 'bluetooth-off' | 'wifi' | 'rssi' | 'battery'
+    | 'check' | 'alert' | 'info' | 'cross-circle'
+    | 'share' | 'download' | 'upload' | 'copy' | 'qr' | 'refresh'
+    | 'vario' | 'led' | 'buzzer' | 'button' | 'thermal' | 'install'
+    | 'menu' | 'more' | 'plus' | 'settings'
+    | 'home' | 'sun' | 'moon' | 'language' | 'meter' | 'terminal'
+    | 'pressure' | 'pressure-filled' | 'game-console' | 'wind' | 'radio' | 'satellite'
+    | 'changelog' | 'book' | 'cart' | 'external'
 
 const props = withDefaults(defineProps<{
   name: IconName

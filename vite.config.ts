@@ -1,23 +1,23 @@
-import path from 'node:path'
-import { copyFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
-import type { UserConfig } from 'vite'
-import { defineConfig } from 'vite'
-import Vue from '@vitejs/plugin-vue'
-import generateSitemap from 'vite-ssg-sitemap'
-import Layouts from 'vite-plugin-vue-layouts'
-import Components from 'unplugin-vue-components/vite'
-import AutoImport from 'unplugin-auto-import/vite'
-import Markdown from 'unplugin-vue-markdown/vite'
+import { copyFileSync } from 'node:fs'
+import path from 'node:path'
 import VueI18n from '@intlify/unplugin-vue-i18n/vite'
-import { VitePWA } from 'vite-plugin-pwa'
-import VueDevTools from 'vite-plugin-vue-devtools'
+import Shiki from '@shikijs/markdown-it'
+import { unheadVueComposablesImports } from '@unhead/vue'
+import Vue from '@vitejs/plugin-vue'
 import LinkAttributes from 'markdown-it-link-attributes'
 import Unocss from 'unocss/vite'
-import Shiki from 'markdown-it-shikiji'
+import AutoImport from 'unplugin-auto-import/vite'
+import Components from 'unplugin-vue-components/vite'
+import Markdown from 'unplugin-vue-markdown/vite'
+import { VitePWA } from 'vite-plugin-pwa'
+import VueDevTools from 'vite-plugin-vue-devtools'
+import Layouts from 'vite-plugin-vue-layouts-next'
 import WebfontDownload from 'vite-plugin-webfont-dl'
-import VueRouter from 'unplugin-vue-router/vite'
-import { VueRouterAutoImports } from 'unplugin-vue-router'
+import generateSitemap from 'vite-ssg-sitemap'
+import { defineConfig } from 'vitest/config'
+import { VueRouterAutoImports } from 'vue-router/unplugin'
+import VueRouter from 'vue-router/vite'
 import { vitePluginFirmwareIndex } from './scripts/vite-firmware-index'
 
 /**
@@ -45,7 +45,7 @@ function buildVersion(): string {
 }
 
 export default defineConfig(({ command }) => {
-  const config = {
+  return {
     define: {
       __DEBUG__: `${command !== 'build'}`,
       __APP_VERSION__: JSON.stringify(buildVersion()),
@@ -53,7 +53,7 @@ export default defineConfig(({ command }) => {
     },
     resolve: {
       alias: {
-        '~/': `${path.resolve(__dirname, 'src')}/`,
+        '~/': `${path.resolve(import.meta.dirname, 'src')}/`,
       },
     },
 
@@ -69,13 +69,13 @@ export default defineConfig(({ command }) => {
         },
       }),
 
-      // https://github.com/posva/unplugin-vue-router
+      // https://router.vuejs.org/file-based-routing/
       VueRouter({
         extensions: ['.vue', '.md'],
         dts: 'src/typed-router.d.ts',
       }),
 
-      // https://github.com/JohnCampionJr/vite-plugin-vue-layouts
+      // https://github.com/loicduong/vite-plugin-vue-layouts-next
       Layouts(),
 
       // https://github.com/antfu/unplugin-auto-import
@@ -83,13 +83,9 @@ export default defineConfig(({ command }) => {
         imports: [
           'vue',
           'vue-i18n',
-          '@vueuse/head',
+          unheadVueComposablesImports,
           '@vueuse/core',
           VueRouterAutoImports,
-          {
-            // add any other imports you were relying on
-            'vue-router/auto': ['useLink'],
-          },
         ],
         dts: 'src/auto-imports.d.ts',
         dirs: [
@@ -118,7 +114,7 @@ export default defineConfig(({ command }) => {
         wrapperClasses: 'prose prose-sm m-auto text-left',
         headEnabled: true,
         async markdownItSetup(md) {
-          md.use(LinkAttributes, {
+          md.use(LinkAttributes as any, {
             matcher: (link: string) => /^https?:\/\//.test(link),
             attrs: {
               target: '_blank',
@@ -131,13 +127,18 @@ export default defineConfig(({ command }) => {
               light: 'vitesse-light',
               dark: 'vitesse-dark',
             },
-          }))
+          }) as any)
         },
       }),
 
       // https://github.com/antfu/vite-plugin-pwa
       VitePWA({
         registerType: 'prompt',
+        workbox: {
+          // vue-3d-loader ships a loader per 3D format; ours are all STL. The
+          // others are never requested, so keep their 2 MB out of the offline cache.
+          globIgnores: ['**/node_modules/**/*', '**/{Collada,DDS,DRACO,FBX,GLTF,MTL}Loader-*.js'],
+        },
         includeAssets: ['favicon.svg', 'safari-pinned-tab.svg'],
         manifest: {
           name: 'FlyBeeperMiniBT',
@@ -169,7 +170,7 @@ export default defineConfig(({ command }) => {
         runtimeOnly: true,
         compositionOnly: true,
         fullInstall: true,
-        include: [path.resolve(__dirname, 'locales/**')],
+        include: [path.resolve(import.meta.dirname, 'locales/**')],
       }),
 
       // https://github.com/feat-agency/vite-plugin-webfont-dl
@@ -189,12 +190,14 @@ export default defineConfig(({ command }) => {
     ssgOptions: {
       script: 'async',
       formatting: 'minify',
-      crittersOptions: {
+      beastiesOptions: {
         reduceInlineStyles: false,
       },
       onFinished() {
         generateSitemap({
           hostname: 'https://config.flybeeper.com/',
+          // Only a shell for /update/firmware/<sku>, see public/_redirects.
+          exclude: ['/update/firmware'],
         })
         // Cloudflare Pages serves dist/404.html for anything it cannot match.
         // Handing it the prerendered shell keeps the pages/[...all].vue screen
@@ -209,6 +212,5 @@ export default defineConfig(({ command }) => {
       // TODO: workaround until they support native ESM
       noExternal: ['workbox-window', /vue-i18n/],
     },
-  } as UserConfig
-  return config
+  }
 })

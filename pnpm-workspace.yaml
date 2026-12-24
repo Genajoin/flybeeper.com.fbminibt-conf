@@ -1,0 +1,12 @@
+# pnpm settings (pnpm ≥ 11 no longer reads them from package.json / .npmrc)
+strictPeerDependencies: false
+shamefullyHoist: true
+
+overrides:
+  # oxfmt (eslint-plugin-format) pins a tinypool with a critical advisory.
+  tinypool: ^2.1.2
+# Neither needs its install script: esbuild ships its binary as an optional
+# dependency, git hooks are set by our own postinstall.
+allowBuilds:
+  esbuild: false
+  simple-git-hooks: false

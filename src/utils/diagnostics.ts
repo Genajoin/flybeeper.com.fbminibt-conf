@@ -523,8 +523,7 @@ export function reportText(r: DiagnosticsReport): string {
     const timeline = [
       ...r.batteryTrace.map(b => ({ t: b.t, line: `${b.t} ${readingText(b)}` })),
       ...r.events.map(e => ({ t: e.t, line: `${e.t} ** ${e.event}` })),
-    ].sort((a, b) => a.t.localeCompare(b.t))
-      .filter(x => x.t >= r.batteryTrace[0].t)
+    ].sort((a, b) => a.t.localeCompare(b.t)).filter(x => x.t >= r.batteryTrace[0].t)
     const cut = timeline.length > TRACE_TEXT_MAX ? timeline.length - TRACE_TEXT_MAX : 0
     out.push(section('Battery trace', [
       ...(cut ? [`… ${cut} earlier lines are in the JSON file`] : []),

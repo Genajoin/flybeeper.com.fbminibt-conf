@@ -150,7 +150,7 @@ function setVolume(v: number) {
    * mobile (the audio block already sits in a narrow column on desktop
    * too, so no auto-centring). */
   display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns: max-content minmax(0, max-content);
   align-items: center;
   justify-content: start;
   column-gap: 16px;

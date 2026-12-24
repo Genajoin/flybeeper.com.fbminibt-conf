@@ -1,5 +1,5 @@
-import { defineStore } from 'pinia'
 import { get as idbGet, set as idbSet } from 'idb-keyval'
+import { defineStore } from 'pinia'
 
 /**
  * Saved devices registry.

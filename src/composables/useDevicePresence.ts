@@ -1,5 +1,5 @@
-import { reactive, ref } from 'vue'
 import log from 'loglevel'
+import { reactive, ref } from 'vue'
 
 /**
  * Best-effort BLE presence detection for already-granted devices.

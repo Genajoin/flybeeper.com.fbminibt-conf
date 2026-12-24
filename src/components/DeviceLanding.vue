@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent } from 'vue'
 import type { DeviceEntry } from '~/composables/useDeviceCatalog'
+import { computed, defineAsyncComponent } from 'vue'
 
 const props = defineProps<{
   sku: string

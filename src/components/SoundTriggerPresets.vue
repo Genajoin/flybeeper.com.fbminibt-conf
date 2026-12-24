@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { StorageSerializers } from '@vueuse/core'
 import type { BleCharacteristic } from '~/utils/BleCharacteristic'
 import type { TriggerPresetKey, TriggerValues } from '~/utils/trigger-presets'
-import { recordAction } from '~/utils/sessionJournal'
+import { StorageSerializers } from '@vueuse/core'
 import { SOUND_HOLDS_FW } from '~/composables/useSoundLogic'
+import { recordAction } from '~/utils/sessionJournal'
 import {
-  TRIGGER_PRESETS,
-  TRIGGER_PRESET_KEYS,
-  TRIGGER_UUIDS,
   matchTriggerPreset,
+  TRIGGER_PRESET_KEYS,
+  TRIGGER_PRESETS,
+  TRIGGER_UUIDS,
 } from '~/utils/trigger-presets'
 
 /**

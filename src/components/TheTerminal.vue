@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import log from 'loglevel'
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-
 import type { BleCharacteristicImpl } from '~/utils/BleCharacteristic'
+import log from 'loglevel'
+
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 const { t } = useI18n()
 const bt = useBluetoothStore()
@@ -16,7 +16,7 @@ for (const c of chas)
   await c.initialize()
 
 onMounted(async () => {
-  if (chas.filter(c => c.isNotified).length === 0) {
+  if (!chas.some(c => c.isNotified)) {
     for (const c of chas)
       await c.subscribeToNotifications()
   }

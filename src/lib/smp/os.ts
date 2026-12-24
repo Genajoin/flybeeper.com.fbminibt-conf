@@ -1,5 +1,5 @@
-import { SmpGroup, SmpOp, SmpOsCmd } from './codec'
 import type { SmpTransport } from './transport'
+import { SmpGroup, SmpOp, SmpOsCmd } from './codec'
 
 /** OS management (SMP group 0): reset, echo, transport parameters. */
 

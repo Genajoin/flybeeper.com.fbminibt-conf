@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { boardRevisionText, disconnectsWithBattery, mailtoUrl, readingText, reportFileName, reportText, trend, voltageRate } from '~/utils/diagnostics'
 import { FAST_BATTERY_PERIOD_MS, SAMPLE_PERIOD_MS, useDiagnostics, useFastBatteryTrace } from '~/composables/useDiagnostics'
+import { boardRevisionText, disconnectsWithBattery, mailtoUrl, readingText, reportFileName, reportText, trend, voltageRate } from '~/utils/diagnostics'
 
 /**
  * /diagnostics — one page support can link customers to. Collects a report

@@ -1,6 +1,6 @@
 import type { CborValue } from './codec'
-import { SmpGroup, SmpImageCmd, SmpOp } from './codec'
 import type { SmpTransport } from './transport'
+import { SmpGroup, SmpImageCmd, SmpOp } from './codec'
 import { SmpError } from './transport'
 
 /**

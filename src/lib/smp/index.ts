@@ -7,6 +7,6 @@
  */
 
 export * from './codec'
-export * from './transport'
 export * from './image'
 export * from './os'
+export * from './transport'

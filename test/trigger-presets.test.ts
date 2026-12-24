@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { soundParams } from '../src/utils/threshold-model'
-import { TRIGGER_PRESETS, TRIGGER_PRESET_KEYS, matchTriggerPreset } from '../src/utils/trigger-presets'
+import { matchTriggerPreset, TRIGGER_PRESET_KEYS, TRIGGER_PRESETS } from '../src/utils/trigger-presets'
 
 const cm = (v: number) => Math.round(v * 100)
 

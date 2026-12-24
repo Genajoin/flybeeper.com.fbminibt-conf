@@ -20,7 +20,10 @@ watch(() => saved.devices.length, (n, prev) => {
     everSeenPair.value = true
 }, { immediate: true })
 
-const show = computed(() => everSeenPair.value && canInstall.value && !dismissed.value)
+// Not on the settings pages: the toast sits on top of their sticky Apply bar.
+const route = useRoute()
+const show = computed(() => everSeenPair.value && canInstall.value && !dismissed.value
+  && !route.path.startsWith('/settings'))
 
 function dismiss() {
   dismissed.value = true

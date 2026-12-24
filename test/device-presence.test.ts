@@ -47,9 +47,9 @@ function makeDevice(id: string, opts: {
 }
 
 function setNavigator(getDevices: undefined | (() => Promise<any[]>)) {
-  ;(globalThis as any).navigator = getDevices
+  vi.stubGlobal('navigator', getDevices
     ? { bluetooth: { getDevices } }
-    : { bluetooth: {} }
+    : { bluetooth: {} })
 }
 
 describe('useDevicePresence', () => {

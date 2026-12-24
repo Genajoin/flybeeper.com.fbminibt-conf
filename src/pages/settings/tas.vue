@@ -24,7 +24,7 @@ const cpfChars = useCpfGroup('tas')
    * line up — TheSetting is display:contents and drops its <input> +
    * <label> into THIS grid. Left-aligned on mobile, centred on tablet+. */
   display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns: max-content minmax(0, max-content);
   align-items: center;
   justify-content: start;
   column-gap: 16px;

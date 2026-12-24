@@ -1,9 +1,9 @@
 // BleCharacteristic.ts
 
 import log from 'loglevel'
+import { VIRTUAL_CPF_FORMAT } from '~/composables/useDemoSnapshot'
 import { gattOp } from '~/utils/gattQueue'
 import { DeviceRejectedWriteError, outOfRangeDetail } from '~/utils/write-errors'
-import { VIRTUAL_CPF_FORMAT } from '~/composables/useDemoSnapshot'
 
 /**
  * Canonicalise a BLE UUID to the spec form: lowercase, 128-bit.

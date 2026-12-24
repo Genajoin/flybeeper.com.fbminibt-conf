@@ -1,12 +1,12 @@
-import { ref } from 'vue'
 import type {
   BatteryReading,
   DiagAction,
   DiagCharacteristic,
   DiagEvent,
-  DiagSample,
   DiagnosticsReport,
+  DiagSample,
 } from '~/utils/diagnostics'
+import { ref } from 'vue'
 import { pushAction } from '~/utils/diagnostics'
 
 /**

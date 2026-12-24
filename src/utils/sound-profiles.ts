@@ -1,7 +1,7 @@
 import type { SettingsLocal } from '~/stores/settings'
-import { TRIGGER_UUIDS } from '~/utils/trigger-presets'
 import { parsePresetJson } from '~/utils/preset-import'
 import { clampSettings } from '~/utils/setting-limits'
+import { TRIGGER_UUIDS } from '~/utils/trigger-presets'
 
 /**
  * The pilot's own sound profiles: named settings bags kept in this browser
