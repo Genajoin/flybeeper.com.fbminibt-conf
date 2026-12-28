@@ -2,7 +2,8 @@
 import { HISTORY_S } from '~/composables/useThresholdLab'
 
 /**
- * Last 20 s of the emulator on a time axis: vario, its average (EMA), the
+ * Last 20 s of the emulator on a time axis: vario (simulated, or the device's
+ * own while the simulation is off), its average (EMA), the
  * climb threshold in effect and where the tone was on. The trend hysteresis is
  * a threshold that moves in time — it lifts by the hysteresis while the climb
  * is weakening — so it only reads on a time axis, not on the vario axis of the
@@ -99,8 +100,13 @@ const caption = computed(() => {
   <div class="hist">
     <div class="hist__head">
       <span class="hist__legend">
-        <i class="hist__key hist__key--air" />{{ t('lab.hist-air') }}
-        <i class="hist__key hist__key--vario" />{{ t('lab.hist-vario', { s: avgS }) }}
+        <template v-if="lab.live.fromDevice">
+          <i class="hist__key hist__key--vario" />{{ t('lab.hist-device') }}
+        </template>
+        <template v-else>
+          <i class="hist__key hist__key--air" />{{ t('lab.hist-air') }}
+          <i class="hist__key hist__key--vario" />{{ t('lab.hist-vario', { s: avgS }) }}
+        </template>
         <i class="hist__key hist__key--ema" />{{ t('lab.hist-ema') }}
         <i class="hist__key hist__key--th" />{{ t('lab.hist-th') }}
         <i class="hist__key hist__key--tone" />{{ t('lab.hist-tone') }}

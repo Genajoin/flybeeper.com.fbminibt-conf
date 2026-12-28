@@ -140,10 +140,31 @@ function toneAt(cmS: number) {
 // every audio-source mode so the chart can show the live sound state; only
 // the Browser source actually makes noise.
 const lab = useThresholdLab()
+
+// Simulation off (slider resting at 0) with a device connected: the chart and
+// the history follow the device's own vario, as on the dashboard. The pause
+// keeps a drag through zero from flashing real readings into the simulation.
+const SIM_OFF_DELAY_MS = 500
+const simOff = refDebounced(computed(() => sliderMs.value === 0 && lab.activeScenario.value === null), SIM_OFF_DELAY_MS)
+const liveVario = useLiveVario()
+const deviceVarioMs = computed(() =>
+  simOff.value && sliderMs.value === 0 && lab.activeScenario.value === null ? liveVario.value : null)
+
+// The device plays its own vario now; say why it may stay quiet on the desk.
+const { volumeZero, silentOnGround } = useDeviceMute()
+const quietHint = computed(() => {
+  if (deviceVarioMs.value === null || source.value !== 'device')
+    return null
+  if (volumeZero.value)
+    return t('audio.live-volume-zero')
+  return silentOnGround.value ? t('audio.live-silent-ground') : null
+})
+
 let stopEmulator: (() => void) | null = null
 onMounted(() => {
   stopEmulator = startBuzzerEmulator({
     varioCm: () => Math.round(sliderMs.value * 100),
+    deviceCm: () => deviceVarioMs.value === null ? null : Math.round(deviceVarioMs.value * 100),
     toneAt,
     smooth: () => smoothFrequencyChange.value,
     toneOn: (hz) => {
@@ -265,6 +286,10 @@ onUnmounted(() => {
           </button>
         </template>
       </ClimbrateSlider>
+      <p v-if="deviceVarioMs !== null" class="ctrl__live">
+        {{ t('audio.live-from-device') }}
+        <strong v-if="quietHint">{{ quietHint }}</strong>
+      </p>
     </div>
   </div>
 </template>
@@ -321,6 +346,13 @@ onUnmounted(() => {
 
 .ctrl__readout-big--signal {
   color: var(--ck-signal);
+}
+
+.ctrl__live {
+  margin: 0;
+  font-family: var(--ck-font-body);
+  font-size: 13px;
+  color: var(--ck-ink);
 }
 
 .ctrl__spacer {

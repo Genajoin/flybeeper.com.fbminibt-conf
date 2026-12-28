@@ -150,7 +150,7 @@ export class BleCharacteristicImpl implements BleCharacteristic {
     if (this.isNotified || !this.characteristic.properties.notify)
       return
 
-    await this.characteristic.startNotifications()
+    await gattOp('notify on', () => this.characteristic.startNotifications())
     log.debug('start notify', this.characteristic.uuid)
     this.characteristic.addEventListener('characteristicvaluechanged', this.onNotification)
     this.isNotified = true

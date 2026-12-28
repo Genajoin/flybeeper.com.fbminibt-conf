@@ -80,6 +80,7 @@ export function watchErrors(page) {
 const full = short => `0000${short}-0000-1000-8000-00805f9b34fb`
 const FSS = '904baf04-5814-11ee-8c99-0242ac120000'
 export const DEVKEY_SIGN = '904baf04-5814-11ee-8c99-0242ac120302'
+export const VARIO = 'b4df8385-16d2-4037-b2ed-2e14e1f4fa27'
 export const SIM = '904baf04-5814-11ee-8c99-0242ac120002'
 const FANET_OR_TAS = /^(?:8d8e8809|f19422e2|108b855f|17a95752|8ef0c42e|9d9a9cd9|904baf04)/
 const UNITS = { 'm/s': 0x2712, 'sec': 0x2703, 'Hz': 0x2722, 'Pa': 0x2724 }
@@ -188,6 +189,7 @@ export async function virtualDevice(page, { name = 'FBminiBT.E2E1', firmware = '
   const pressure = Buffer.alloc(4)
   pressure.writeUInt32LE(1013250)
   await addService(full('181a'), [{ uuid: full('2a6d'), value: pressure, props: { read: true, notify: true } }])
+  await addService(full('1819'), [{ uuid: VARIO, props: { notify: true }, cpf: { format: 0x0E, exponent: -2, unit: 'm/s' } }])
   await addService(full('180f'), [{ uuid: full('2a19'), value: Buffer.from([87]), props: { read: true, notify: true } }])
   await addService(FSS, [
     ...Object.entries(VIRTUAL_CPF_FORMAT)

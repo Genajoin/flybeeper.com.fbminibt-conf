@@ -1,132 +1,25 @@
 <script setup lang="ts">
 import type { BleCharacteristic } from '~/utils/BleCharacteristic'
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { formatSpanSec, sparkGeometry, traceStats, trimTrace } from '~/utils/traceStats'
+import { computed } from 'vue'
+import { PRESSURE_UUID, useLiveCharacteristic, usePressureVario, VARIO_UUIDS } from '~/composables/useLiveVario'
+import { formatSpanSec, sparkGeometry, traceStats } from '~/utils/traceStats'
 
 /**
  * Live vario reading. Prefers the native vario characteristic; if the
  * device only exposes pressure, derives vario as the time derivative of
  * barometric altitude over a ~1.2 s sliding window.
- *
- * Uses the per-char subscriber pattern (ch.subscribe(cb)) — pushing into a
- * local ref — because writing back to ch.formattedValue inside the GATT
- * notification handler does NOT propagate through Vue reactivity (the
- * handler closes over the raw instance, not the Pinia proxy).
  */
 
 const bt = useBluetoothStore()
 const { t } = useI18n()
 
-const VARIO_UUIDS = [
-  'b4df8385-16d2-4037-b2ed-2e14e1f4fa27', // vario by pressure
-  '830ff7a0-367a-40e7-9038-4f00bda31f84', // vario by altitude
-]
-const PRESS_UUID = '00002a6d-0000-1000-8000-00805f9b34fb'
-
-const variousChar = computed(() =>
-  bt.bleCharacteristics.find(c => VARIO_UUIDS.includes(c.characteristic.uuid)) as BleCharacteristic | undefined,
-)
-const pressureChar = computed(() =>
-  bt.bleCharacteristics.find(c => c.characteristic.uuid === PRESS_UUID) as BleCharacteristic | undefined,
-)
-
-const liveVario = ref<number | null>(null)
-const livePressure = ref<number | null>(null)
-
-// Subscribe lifecycle: when the resolved char changes, unsubscribe from
-// the old instance and subscribe to the new one. immediate so first connect
-// (or hot-reload) sets things up without a navigation away/back.
-let varioCb: ((v: unknown) => void) | null = null
-let pressCb: ((v: unknown) => void) | null = null
-let lastVario: BleCharacteristic | null = null
-let lastPressure: BleCharacteristic | null = null
-
-watch(variousChar, async (next) => {
-  if (lastVario && varioCb)
-    lastVario.unsubscribe(varioCb)
-  lastVario = next ?? null
-  if (!next)
-    return
-  varioCb = (v) => {
-    liveVario.value = typeof v === 'number' ? v : null
-  }
-  next.subscribe(varioCb)
-  if (!next.isNotified && !next.isBlockNotify) {
-    try {
-      await next.initialize()
-      await next.subscribeToNotifications()
-    }
-    catch { /* best-effort */ }
-  }
-  // Seed from current snapshot in case we connected before mounting.
-  if (typeof next.formattedValue === 'number')
-    liveVario.value = next.formattedValue
-}, { immediate: true })
-
-watch(pressureChar, async (next) => {
-  if (lastPressure && pressCb)
-    lastPressure.unsubscribe(pressCb)
-  lastPressure = next ?? null
-  if (!next)
-    return
-  pressCb = (v) => {
-    livePressure.value = typeof v === 'number' ? v : null
-  }
-  next.subscribe(pressCb)
-  if (!next.isNotified && !next.isBlockNotify) {
-    try {
-      await next.initialize()
-      await next.subscribeToNotifications()
-    }
-    catch { /* best-effort */ }
-  }
-  if (typeof next.formattedValue === 'number')
-    livePressure.value = next.formattedValue
-}, { immediate: true })
-
-onBeforeUnmount(() => {
-  if (lastVario && varioCb)
-    lastVario.unsubscribe(varioCb)
-  if (lastPressure && pressCb)
-    lastPressure.unsubscribe(pressCb)
-})
-
-// Barometric altitude from pressure (ISA, sea-level 1013.25 hPa).
-function altFromPressurePa(pa: number): number {
-  return 44330 * (1 - (pa / 101325) ** (1 / 5.255))
+function findChar(uuids: string[]) {
+  return bt.bleCharacteristics.find(c => uuids.includes(c.characteristic.uuid)) as BleCharacteristic | undefined
 }
 
-interface Sample { t: number, h: number, v: number }
-
-const DERIV_WINDOW_MS = 1200
-const samples = ref<Sample[]>([])
-
-// On each pressure update, push a new sample with the derived altitude.
-// The vario sparkline trace uses the value column from these samples.
-watch(livePressure, (pa) => {
-  if (typeof pa !== 'number')
-    return
-  const now = performance.now()
-  const h = altFromPressurePa(pa)
-  // Provisional vario: derivative against the oldest in-window sample.
-  let v = 0
-  const cutoff = now - DERIV_WINDOW_MS
-  const anchor = samples.value.find(s => s.t >= cutoff) ?? samples.value[0]
-  if (anchor) {
-    const dt = (now - anchor.t) / 1000
-    if (dt > 0.2)
-      v = (h - anchor.h) / dt
-  }
-  samples.value.push({ t: now, h, v })
-  trimTrace(samples.value, now)
-})
-
-const derivedVario = computed<number | null>(() => {
-  const s = samples.value
-  if (s.length < 2)
-    return null
-  return s[s.length - 1].v
-})
+const liveVario = useLiveCharacteristic(() => findChar(VARIO_UUIDS))
+// Always on, native vario or not: the sparkline is drawn from the pressure.
+const { samples, vario: derivedVario } = usePressureVario(useLiveCharacteristic(() => findChar([PRESSURE_UUID])))
 
 const value = computed<number | null>(() => {
   if (typeof liveVario.value === 'number')

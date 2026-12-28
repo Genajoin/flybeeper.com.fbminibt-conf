@@ -313,6 +313,9 @@ audio:
   source-device-off: Verbinde ein Gerät, damit der Ton von dort kommt
   source-browser: Browser
   source-off: Aus
+  live-from-device: 'Die Simulation ist aus: Die Diagramme zeigen das Live-Vario des Geräts.'
+  live-volume-zero: 'Die Lautstärke am Gerät ist 0, daher bleibt es stumm.'
+  live-silent-ground: '„Lautlos am Boden“ ist an: Das Gerät bleibt stumm, bis es einen Start erkennt.'
   demo: Demo
   demo-stop: Stopp
   silent-device-eyebrow: GERÄT STUMM
@@ -572,6 +575,7 @@ diag:
 lab:
   avg: 'Regler {air} m/s, das Vario folgt mit {s} s Mittelung'
   hist-air: Regler
+  hist-device: Vario vom Gerät
   sec-now: Jetzt
   zones: Zonen
   on: TON AN

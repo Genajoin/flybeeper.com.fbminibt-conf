@@ -9,6 +9,7 @@
  * nothing ever reached the device.
  */
 
+import { gattOp } from '~/utils/gattQueue'
 import { recordAction } from '~/utils/sessionJournal'
 
 const SIM_UUID = '904baf04-5814-11ee-8c99-0242ac120002'
@@ -78,7 +79,10 @@ export function useSimulation() {
     const buffer = new ArrayBuffer(2)
     new DataView(buffer).setInt16(0, cmS, true)
     writeInFlight = true
-    ch.characteristic.writeValue(buffer)
+    // Through the shared queue, with its retries: a write that collides with
+    // another request is refused, and switching the sound to the device is a
+    // single write — losing it left the device silent.
+    gattOp('simulator', () => ch.characteristic.writeValue(buffer))
       .catch(err => console.error('[sim] writeValue failed', err))
       .finally(() => {
         if (pendingCmS !== null && pendingCmS !== cmS) {

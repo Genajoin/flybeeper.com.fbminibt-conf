@@ -56,6 +56,8 @@ const live = reactive({
   running: false,
   /** Has the vario moved since the loop started — gates the chart overlay. */
   engaged: false,
+  /** The vario is the connected device's own reading, not the slider. */
+  fromDevice: false,
   /** The slider (simulated air), before the vario averaging. */
   airCm: 0,
   /** The vario the sound works from: the slider after the averaging. */
@@ -190,6 +192,8 @@ export function useThresholdLab() {
 export interface EmulatorIo {
   /** Current simulated vario, cm/s. */
   varioCm: () => number
+  /** The device's own vario, cm/s, while it replaces the simulated one; else null. */
+  deviceCm: () => number | null
   /** Tone params at a vario value, or null when the curves aren't loaded. */
   toneAt: (cmS: number) => { frequencyHz: number, cycleMs: number, dutyPercent: number } | null
   /** Firmware "smooth frequency change": retune during a beep. */
@@ -247,12 +251,15 @@ export function startBuzzerEmulator(io: EmulatorIo): () => void {
   }
 
   function tick() {
-    const air = io.varioCm()
+    const device = io.deviceCm()
+    const air = device ?? io.varioCm()
     if (air !== lastAir)
       live.engaged = true
     lastAir = air
-    // The simulated value goes through the vario averaging, as a sensor reading does.
-    smoothCm = averageStep(smoothCm, air, lab.averageMs.value)
+    live.fromDevice = device !== null
+    // The simulated value goes through the vario averaging, as a sensor reading
+    // does. The device's own reading has been averaged on the device already.
+    smoothCm = device ?? averageStep(smoothCm, air, lab.averageMs.value)
     const v = Math.round(smoothCm)
     live.airCm = Math.round(air)
     live.varioCm = v
@@ -316,6 +323,7 @@ export function startBuzzerEmulator(io: EmulatorIo): () => void {
     io.toneOff()
     live.running = false
     live.engaged = false
+    live.fromDevice = false
     live.toneOn = false
     live.phase = 'idle'
     live.sinkHoldSince = 0

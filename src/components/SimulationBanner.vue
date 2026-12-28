@@ -5,7 +5,6 @@ import { recordEvent } from '~/utils/sessionJournal'
 
 const { isActive, valueMs, stop } = useSimulation()
 const bt = useBluetoothStore()
-const settings = useSettingsStore()
 const { source } = useAudioSource()
 const router = useRouter()
 const { t } = useI18n()
@@ -20,17 +19,9 @@ const { t } = useI18n()
 // /settings/audio (that's where SimulatorControls lives), and stopping it
 // happens on unmount when leaving the page. Suppressing the banner there
 // would mean it never showed at all.
-const CPF_BUZZER_VOLUME_UUID = '67f82d94-2b2a-4123-81c9-058e460c3d01'
-const deviceBuzzerVolume = computed<number | null>(() => {
-  const ch = bt.bleCharacteristics.find(c => c.characteristic.uuid === CPF_BUZZER_VOLUME_UUID)
-  const v = ch?.formattedValue
-  if (typeof v === 'number')
-    return v
-  const local = settings.local?.[CPF_BUZZER_VOLUME_UUID]
-  return typeof local === 'number' ? local : null
-})
+const { volumeZero, silentOnGround } = useDeviceMute()
 const silentMode = computed(() =>
-  bt.isConnected && source.value === 'device' && deviceBuzzerVolume.value === 0,
+  bt.isConnected && source.value === 'device' && volumeZero.value,
 )
 
 // silent_on_ground — since 0.28.3 the firmware mutes the buzzer on the ground
@@ -38,19 +29,13 @@ const silentMode = computed(() =>
 // it. On a desk the device is always "on the ground", so the simulator stays
 // silent and pilots take it for a defect. We only warn; the setting is the
 // pilot's and is never switched off behind their back.
-const CPF_SILENT_ON_GROUND_UUID = 'daadb8a9-a566-450e-97d0-990a0c8487dd'
 const SILENT_ON_GROUND_MUTES_SIM_FROM = '0.28.3'
-const deviceSilentOnGround = computed<boolean>(() => {
-  const ch = bt.bleCharacteristics.find(c => c.characteristic.uuid === CPF_SILENT_ON_GROUND_UUID)
-  const v = ch?.formattedValue ?? settings.local?.[CPF_SILENT_ON_GROUND_UUID]
-  return Boolean(v)
-})
 const firmwareMutesSim = computed(() => {
   const fw = bt.dis.firmwareRevisionString.value as string | null
   return !fw || compareFwVersions(fw, SILENT_ON_GROUND_MUTES_SIM_FROM) >= 0
 })
 const groundMode = computed(() =>
-  bt.isConnected && source.value === 'device' && deviceSilentOnGround.value && firmwareMutesSim.value,
+  bt.isConnected && source.value === 'device' && silentOnGround.value && firmwareMutesSim.value,
 )
 
 /**

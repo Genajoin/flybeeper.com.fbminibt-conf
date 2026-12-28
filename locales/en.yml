@@ -419,6 +419,9 @@ audio:
   source-device-off: Connect a device to play the sound on it
   source-browser: Browser
   source-off: Off
+  live-from-device: 'The simulation is off: the charts show the live vario from the device.'
+  live-volume-zero: 'The buzzer volume on the device is 0, so it stays silent.'
+  live-silent-ground: '“Silent on the ground” is on: the device stays silent until it detects a take-off.'
   demo: Demo
   demo-stop: Stop
   silent-device-eyebrow: DEVICE MUTED
@@ -571,6 +574,7 @@ diag:
 lab:
   avg: 'Slider {air} m/s, the vario follows it with {s} s averaging'
   hist-air: slider
+  hist-device: device vario
   sec-now: Now
   zones: Zones
   on: TONE ON
