@@ -2,7 +2,7 @@
 // Usage: node test/e2e/bluetooth.mjs [dist]
 import assert from 'node:assert/strict'
 import process from 'node:process'
-import { DEVKEY_SIGN, launch, serve, SIM, virtualDevice, watchdog, watchErrors } from './harness.mjs'
+import { DEVKEY_SIGN, launch, serve, SIM, VARIO, virtualDevice, watchdog, watchErrors } from './harness.mjs'
 
 const SILENT = 'daadb8a9-a566-450e-97d0-990a0c8487dd'
 const VOLUME = '67f82d94-2b2a-4123-81c9-058e460c3d01'
@@ -200,6 +200,53 @@ const scenarios = {
     await track.click()
     await sleep(800)
     assert.ok(s.dev.writes.some(x => x.uuid === SIM && x.bytes.readInt16LE() !== 0), 'nothing written to the simulator')
+    return s
+  },
+  'switching the sound from browser to device and back': async function () {
+    const s = await open('/settings/audio')
+    await s.dev.pick(() => realClick(s.page, '.pill'))
+    await online(s.page)
+    const pickSource = n => realClick(s.page, `.seg[aria-label="Audio source"] .seg__option:nth-child(${n})`)
+    const lastSim = () => s.dev.writes.filter(x => x.uuid === SIM).at(-1)?.bytes.readInt16LE()
+    await pickSource(2)
+    const track = await s.page.waitForSelector('.climb-slider__track', { visible: true })
+    await track.click()
+    await sleep(500)
+    assert.equal(lastSim(), undefined, 'browser preview must not touch the device')
+    await pickSource(1)
+    await sleep(500)
+    assert.ok(lastSim() > 0, `device got ${lastSim()} after the switch`)
+    await pickSource(2)
+    await sleep(500)
+    assert.equal(lastSim(), 0, 'device left in simulation')
+    return s
+  },
+  'sound page with the simulation off draws the device vario': async function () {
+    const s = await open('/settings/audio')
+    await s.dev.pick(() => realClick(s.page, '.pill'))
+    await online(s.page)
+    await sleep(1000)
+    assert.ok(s.dev.subscribed.has(VARIO), 'vario not subscribed')
+    // CDP cannot emit notifications: hand the values to the app's own subscribers.
+    const notify = v => s.page.evaluate((uuid, x) => document.querySelector('#app').__vue_app__.config.globalProperties.$pinia.state.value.bluetoothStore.bleCharacteristics.find(c => c.characteristic.uuid === uuid).notifySubscribers(x), VARIO, v)
+    for (const v of [0.4, 1.2, 1.8]) {
+      await notify(v)
+      await sleep(200)
+    }
+    assert.match(await text(s.page, '.lab__vario'), /^\+1\.80/)
+    assert.ok(await s.page.$('.ctrl__live'), 'no note that the vario is live')
+    assert.ok(!s.dev.writes.some(x => x.uuid === SIM && x.bytes.readInt16LE() !== 0), 'live vario was written to the simulator')
+    if (process.env.E2E_SHOT)
+      await s.page.screenshot({ path: process.env.E2E_SHOT, fullPage: true })
+    // The slider takes over again.
+    const track = await s.page.waitForSelector('.climb-slider__track', { visible: true })
+    await track.click()
+    await sleep(1000)
+    assert.equal(await s.page.$('.ctrl__live'), null)
+    assert.doesNotMatch(await text(s.page, '.lab__vario'), /1\.80 m/)
+    await go(s.page, '/settings/behaviour')
+    await sleep(3000)
+    assert.ok(!s.dev.subscribed.has(VARIO), 'vario still streaming after leaving')
     return s
   },
 }
