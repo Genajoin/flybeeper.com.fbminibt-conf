@@ -1,5 +1,9 @@
 ## Changelog
 
+**Version:** 0.32.1 | **Date:** 28.12.2026 | [**Download**](/firmware/fbsv/app_update.0.32.1.bin)
+
+- _Steadier Bluetooth link:_ short radio gaps no longer drop the connection so easily. The device now waits up to 4 s before it treats the link as lost, instead of 0.42 s; the final value is chosen by the phone. It also no longer switches Bluetooth to the faster 2M mode, a switch that could break the connection.
+
 **Version:** 0.32.0 | **Date:** 08.10.2026 | [**Download**](/firmware/fbsv/app_update.0.32.0.bin)
 
 - _Genuine device check:_ the device can now prove to the FlyBeeper app that it is a genuine FlyBeeper. Every device has its own key, which stays the same through firmware updates and settings resets. The app uses it so that only real devices can vote for sound presets.
